@@ -24,8 +24,8 @@ A single run: `python3 run_one.py <dataset> <alpha> <split>`, e.g. `python3 run_
 
 ## Low-data experiment (Fig. 4)
 ```
-python3 lowdata.py
-python3 lowdata_plot.py
+python lowdata.py              # Run experiments and plot
+python lowdata.py --plot-only  # Plot existing results
 ```
 Output: `figures/lowdata.pdf`
 
