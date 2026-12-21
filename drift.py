@@ -1,14 +1,9 @@
-"""Distribution shift (Fig. 5): variance-only settling drift, one realisation of 200 steps (120 s, dt = 0.6 s).
+"""Distribution shift (Fig. 5)
 
 Drift level x_k:  x_{k+1} = x_k + (1 - exp(-dt / tau_d)) (mu_k - x_k),  tau_d = 5 s, x_0 = 0,
                   mu_k = 0, then 5 from 10.2 s, 8 from 30 s, 3 from 60 s.   s_k = x_k / 8.
 Innovations:      u_t = Sigma_t^{1/2} zeta_t (standardised t_5),  Sigma_t = diag(v_t)^{1/2} R diag(v_t)^{1/2},
                   v_t = v0 * exp(s_t * phi) (node variances drift),  R fixed (correlation strength gamma = 3).
-Outcomes:         y_t = u_t + Theta u_{t-1},  Theta = 0.9 exp(-0.5 L);  graph: random geometric, N = 100, radius 0.2.
-Forecaster:       pooled graph-AR(1) fitted on 40,000 stationary (pre-drift) steps, frozen.  eps_t = y_t - F y_{t-1}.
-Methods:          RecursiveCov, GraphMult-O (online, nu = 0.05, threshold step 0.2, (beta, rho) from the first 20 steps);
-                  MultiDimSPCI (sliding-window covariance, no ACI) and GraphMult-W (ACI 0.01), w_e = w_c = 20.
-The first 20 steps are start-up steps and are not plotted (plot time = (t - 20) * 0.6 s).
 Usage: python drift.py   ->  results_synth/drift.json"""
 import os, json, time
 import numpy as np
