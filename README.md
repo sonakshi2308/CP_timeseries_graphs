@@ -1,4 +1,4 @@
-# CP_timeseries_graphs
+# Conformal Prediction for Multivariate Time Series over Graphs
 
 Requires Python 3 with `numpy`, `scipy`, `matplotlib`.
 
