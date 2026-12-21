@@ -62,8 +62,8 @@ def run(seed=0):
     par = C.select_online(burn, ALPHA, Km, 1 - NU, 1e-3, warm=TB // 3, stride=1)
     res = {"RecursiveCov": (TB, C.online(stream, ALPHA, ridge, None, burn, 1 - NU, gamma0=G0, floor=0.0)),
            "GraphMult-O": (TB, C.online(stream, ALPHA, Km, par, burn, 1 - NU, gamma0=G0, floor=1e-3)),
-           "MultiDimSPCI": (te[0], C.windowed_aci(E, te, ALPHA, WE, WC, ridge, aci_gamma=0.0)),
-           "GraphMult-W": (te[0], C.windowed_aci(E, te, ALPHA, WE, WC, Km, aci_gamma=0.01))}
+           "MultiDimSPCI": (te[0], C.windowed(E, te, ALPHA, WE, WC, ridge, aci_gamma=0.0)),
+           "GraphMult-W": (te[0], C.windowed(E, te, ALPHA, WE, WC, Km, aci_gamma=0.01))}
     out = dict(DT=DT, TB=TB, N=N, level=level.tolist(), GraphMult_O_par=list(map(float, par)), series={})
     for k, (st, r) in res.items():
         lv = np.asarray(r["logvol"], float)
