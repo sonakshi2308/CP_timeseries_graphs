@@ -1,14 +1,8 @@
-"""Conformal prediction ellipsoids for graph signals: shapes, conformal quantile, sliding-window
-procedure with ACI, and the online procedure. Only what the coverage / log-volume tables need.
-
-Prediction set at time t:  { y : (y - yhat_t - c)^T K^{-1} (y - yhat_t - c) <= q }.
-Score of a residual e:     s = (e - c)^T K^{-1} (e - c).
-"""
 import numpy as np
 from scipy.special import gammaln
 
-BETAS = (0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0)          # graph-kernel scales
-RHOS = (0.05, 0.2, 0.5, 0.8, 0.95, 1.0)         # shrinkage weights
+BETAS = (0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0)  
+RHOS = (0.05, 0.2, 0.5, 0.8, 0.95, 1.0)         
 
 
 # ------------------------------------------------------------------ basic pieces
@@ -143,7 +137,7 @@ def select_windowed(R, alpha, fam):
     return best
 
 
-def windowed_aci(eps, t_eval, alpha, w_e, w_c, fam, reselect=10, aci_gamma=0.01, refresh=500):
+def windowed(eps, t_eval, alpha, w_e, w_c, fam, reselect=10, aci_gamma=0.01, refresh=500):
     """Sliding window: mean/covariance from the estimation window eps[t-w_c-w_e : t-w_c],
     calibration scores from eps[t-w_c : t], ACI on the miscoverage level (gamma = aci_gamma).
     fam = "box" or a shape family. (beta, rho) re-selected every `reselect` steps."""
@@ -175,9 +169,9 @@ def windowed_aci(eps, t_eval, alpha, w_e, w_c, fam, reselect=10, aci_gamma=0.01,
     return dict(cover=np.array(cover), logvol=np.array(logvol))
 
 
-def fixed_cov_window_aci(eps, init, t_eval, alpha, w_c, aci_gamma=0.01):
-    """MultiDimSPCI: mean and covariance of the initial batch `init`, kept fixed (K = S0 + 0.01 vbar I);
-    threshold from a sliding calibration window of w_c scores with ACI."""
+def fixed_cov_window(eps, init, t_eval, alpha, w_c, aci_gamma=0.01):
+    """MultiDimSPCI: mean and covariance of the initial batch `init`, kept fixed;
+    threshold from a sliding calibration window of w_c ."""
     c = init.mean(0)
     sh = Ellipsoid(SampleCov(1e-2).K(np.cov((init - c).T, bias=True)))
     sc_all = sh.score(eps - c)
