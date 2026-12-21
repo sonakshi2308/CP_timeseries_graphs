@@ -1,8 +1,8 @@
 # Conformal Prediction for Multivariate Time Series over Graphs
 
-## Requirement
+## Requirements
 '''
-'numpy'
+`numpy`
 `scipy`
 `matplotlib`
 '''
