@@ -1,6 +1,6 @@
-"""Fig. 1: distributions over node pairs, connected vs not connected in the graph (black and white, kernel density).
+"""Fig. 1: distributions over node pairs, connected vs not connected in the graph.
 (a) residual gap = mean_t | |e_a,t| - |e_b,t| |,  (b) residual correlation (Pearson, over time).
-Usage: python fig1_residuals.py <dataset>      (pemsbay | metrla | wikimath | montevideo | chickenpox)
+Usage: python fig1_residuals.py <dataset>     
 Output: figures/fig1a_residual_gap_<dataset>.pdf/.png, figures/fig1b_residual_correlation_<dataset>.pdf/.png"""
 import sys, os
 import numpy as np
