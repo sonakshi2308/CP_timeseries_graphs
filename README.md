@@ -2,9 +2,9 @@
 
 ## Requirements
 ```
-`numpy`
-`scipy`
-`matplotlib`
+numpy
+scipy
+matplotlib
 ```
 
 ## Data
