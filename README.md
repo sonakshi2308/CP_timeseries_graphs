@@ -31,8 +31,8 @@ Output: `figures/lowdata.pdf`
 
 ## Distribution-shift experiment (Fig. 5)
 ```
-python3 drift.py
-python3 drift_plot.py
+python drift.py              # Run experiments and plot
+python drift.py --plot-only  # Plot existing results
 ```
 Output: `figures/drift.pdf`
 
