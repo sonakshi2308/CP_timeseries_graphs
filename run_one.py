@@ -38,7 +38,7 @@ def main(name, alpha, split, out_dir="results"):
 
     res = dict(meta=dict(dataset=name, alpha=a, split=frac, N=N, ntr=int(ntr), n_eval=len(t_eval), w_e=w_e, w_c=w_c))
     res["Box"] = C.summarize(C.windowed(eps, t_eval, a, w_e, w_c, "box"), N)
-    res["MultiDimSPCI"] = C.summarize(C.fixed_cov_window_aci(eps, burn, t_eval, a, w_c), N)
+    res["MultiDimSPCI"] = C.summarize(C.fixed_cov_window(eps, burn, t_eval, a, w_c), N)
     res["SampleCov-W"] = C.summarize(C.windowed(eps, t_eval, a, w_e, w_c, ridge), N)
     for k, fam in fams.items():
         res[f"{k}-W"] = C.summarize(C.windowed(eps, t_eval, a, w_e, w_c, fam), N)
