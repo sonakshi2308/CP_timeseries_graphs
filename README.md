@@ -21,6 +21,7 @@ JOBS=8 ./run_all.sh
 Runs all jobs in `jobs.txt` with `run_one.py`, then `make_tables.py` writes `tables.tex`.
 
 A single run: `python3 run_one.py <dataset> <alpha> <split>`, e.g. `python3 run_one.py metrla 0.1 0.1`.
+datasets = `['pemsbay','metrla','chickenpox','wikimaths','montevideo']`
 
 ## Low-data experiment (Fig. 4)
 ```
