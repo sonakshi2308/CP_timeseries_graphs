@@ -1,7 +1,4 @@
-"""Fig. 6: online (beta, rho) sensitivity of GraphAdd-O and GraphMult-O on PEMS-BAY, first run (initial block 5%),
-1 - alpha = 0.9. Same online procedure as the tables (nu = 0.01, threshold step 0.05, floor 1e-3 for GraphMult),
-evaluated from t0 = max(ntr + 150, w_e + w_c) = max(ntr + 150, 800) as in the tables.
-rho = 0 is the unregularized shape K = S + 1e-3 vbar I (reference point, common to all beta).
+"""Fig. 6: online (beta, rho) sensitivity of GraphAdd-O and GraphMult-O on PEMS-BAY
 Usage: python sensitivity.py [beta ...]   (default: all betas; one call per beta can run in parallel)
        -> results_sens/sens_pemsbay_b<beta>.json"""
 import sys, os, json
